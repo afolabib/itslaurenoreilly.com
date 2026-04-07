@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary: White + Wellness Red */
+    --wellness-red: 350 85% 41%;
+    --wellness-red-hover: 350 85% 35%;
+    --charcoal: 0 0% 12%;
+    --muted-charcoal: 0 0% 35%;
+    --soft-grey: 0 0% 54%;
+    --light-grey: 0 0% 97%;
+    
+    /* shadcn/ui - White dominant, red accent */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 350 85% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 97%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 350 85% 41%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 0% / 0.08;
+    --input: 0 0% 0% / 0.08;
+    --ring: 350 85% 41%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-charcoal antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Primary Button - Wellness Red */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-wellness-red text-white font-medium text-sm tracking-wide rounded-full transition-all duration-300;
+  }
+  
+  .btn-primary:hover {
+    @apply shadow-lg;
+    transform: translateY(-2px);
+    background-color: #A10E27;
+  }
+  
+  /* Secondary Button - Outline Red */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-wellness-red text-wellness-red font-medium text-sm tracking-wide rounded-full transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-wellness-red text-white;
+    transform: translateY(-2px);
+  }
+  
+  /* Outline Button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-charcoal/15 text-charcoal font-medium text-sm tracking-wide rounded-full transition-all duration-300;
+  }
+  
+  .btn-outline:hover {
+    @apply border-wellness-red text-wellness-red;
+    transform: translateY(-2px);
+  }
+  
+  /* Card Styles - White with subtle shadow */
+  .card-premium {
+    @apply bg-white rounded-3xl p-8 transition-all duration-300 border border-charcoal/5;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+  }
+  
+  .card-premium:hover {
+    box-shadow: 0 12px 50px rgba(193, 18, 47, 0.12);
+    transform: translateY(-4px);
+    border-color: rgba(193, 18, 47, 0.15);
+  }
+  
+  /* Section Container */
+  .section-container {
+    @apply w-full px-6 sm:px-8 lg:px-16 xl:px-24 2xl:px-32;
+  }
+  
+  /* Section Title */
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl text-charcoal leading-tight;
+  }
+  
+  /* Form Input */
+  .form-input {
+    @apply w-full px-6 py-4 bg-white border border-charcoal/10 rounded-2xl text-charcoal placeholder:text-soft-grey transition-all duration-300 focus:outline-none focus:border-wellness-red focus:ring-2 focus:ring-wellness-red/10;
+  }
+  
+  /* Navigation Link */
+  .nav-link {
+    @apply text-sm font-medium text-charcoal/70 transition-colors duration-300 hover:text-wellness-red;
+  }
+  
+  /* Service Card */
+  .service-card {
+    @apply bg-white rounded-3xl p-8 transition-all duration-300 border border-charcoal/5;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  }
+  
+  .service-card:hover {
+    box-shadow: 0 12px 50px rgba(193, 18, 47, 0.12);
+    transform: translateY(-4px);
+    border-color: rgba(193, 18, 47, 0.15);
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  
+  /* Float animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+  
+  /* Pulse slow animation */
+  .animate-pulse-slow {
+    animation: pulseSlow 4s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow-delayed {
+    animation: pulseSlow 4s ease-in-out infinite;
+    animation-delay: -2s;
+  }
+  
+  /* Reveal animation (CSS fallback) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1122F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A10E27;
+}
+
+::selection {
+  background: rgba(193, 18, 47, 0.2);
+  color: #1E1E1E;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
