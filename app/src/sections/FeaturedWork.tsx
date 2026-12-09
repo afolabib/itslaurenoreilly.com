@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionContent } from '@/contexts/SiteContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const FeaturedWork = () => {
+  const cms = useSectionContent('Portfolio');
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -123,11 +125,11 @@ const FeaturedWork = () => {
               Featured Work
             </span>
             <h2 className="section-title">
-              Recent <span className="text-wellness-red">highlights</span>.
+              {cms.heading ?? 'Recent highlights.'}
             </h2>
           </div>
           <button className="btn-secondary group self-start transition-all duration-300 hover:shadow-lg">
-            View All Work
+            {cms.cta ?? 'View All Work'}
             <ArrowUpRight
               size={16}
               className="ml-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

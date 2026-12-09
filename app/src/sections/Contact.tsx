@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Send, Instagram, Mail, MessageSquare } from 'lucide-react';
+import { sendInboundMessage } from '@/lib/inbox';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const enquiryTypes = [
     { value: 'partnership', label: 'Partnership' },
@@ -28,10 +30,27 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', enquiryType: '', message: '' });
+    setErrorMsg(null);
+    try {
+      await sendInboundMessage({
+        name: formData.name,
+        email: formData.email,
+        enquiryType: formData.enquiryType,
+        body: formData.message,
+        source: 'website',
+      });
+      setIsSubmitted(true);
+      setFormData({ name: '', email: '', enquiryType: '', message: '' });
+    } catch (err: any) {
+      console.error('[contact] failed to send message', err);
+      setErrorMsg(
+        err?.message?.includes('permission')
+          ? "Couldn't reach the inbox. Please try again or email lauren directly."
+          : err?.message || 'Could not send your message. Please try again.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -113,6 +132,12 @@ const Contact = () => {
                     placeholder="Your message..."
                   />
 
+                  {errorMsg && (
+                    <div className="rounded-xl px-4 py-3 text-sm text-wellness-red bg-wellness-red/10 border border-wellness-red/20">
+                      {errorMsg}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -139,7 +164,7 @@ const Contact = () => {
           <div className="lg:col-span-2 reveal">
             <div className="space-y-4">
               <a
-                href="mailto:lauren@wellnessscriptpod.com"
+                href="mailto:hello@itslaurenoreilly.com"
                 className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-xs hover:shadow-soft transition-all"
               >
                 <div className="w-12 h-12 rounded-xl bg-wellness-red flex items-center justify-center">
@@ -147,7 +172,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-sm text-muted-charcoal">Email</p>
-                  <p className="font-medium text-charcoal">lauren@wellnessscriptpod.com</p>
+                  <p className="font-medium text-charcoal">hello@itslaurenoreilly.com</p>
                 </div>
               </a>
 

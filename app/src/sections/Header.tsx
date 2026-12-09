@@ -8,12 +8,13 @@ interface HeaderProps {
 const Header = ({ scrollY }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isScrolled = scrollY > 100;
+  const isAtTop = scrollY < 10;
 
   const navLinks = [
     { label: 'About', href: '#about' },
-    { label: 'Work', href: '#work' },
     { label: 'Services', href: '#services' },
-    { label: 'Book', href: '#book' },
+    { label: 'Work', href: '#work' },
+    { label: 'Blog', href: '#blog' },
   ];
 
   const scrollToSection = (href: string) => {
@@ -37,7 +38,7 @@ const Header = ({ scrollY }: HeaderProps) => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
+        isScrolled || isAtTop
           ? 'bg-white/95 backdrop-blur-md shadow-soft py-4'
           : 'bg-transparent py-6'
       }`}
@@ -54,11 +55,11 @@ const Header = ({ scrollY }: HeaderProps) => {
             }}
           >
             <div className="w-10 h-10 rounded-full bg-wellness-red flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <span className="text-white font-serif text-lg font-semibold">L&L</span>
+              <span className="text-white font-serif text-lg font-semibold">LO</span>
             </div>
             <div className="hidden sm:block">
-              <p className={`font-serif text-lg font-semibold leading-tight transition-colors ${isScrolled ? 'text-charcoal' : 'text-white'}`}>
-                Lauren & Lally
+              <p className={`font-serif text-lg font-semibold leading-tight transition-colors ${isScrolled || isAtTop ? 'text-charcoal' : 'text-white'}`}>
+                Lauren O'Reilly
               </p>
             </div>
           </a>
@@ -70,7 +71,7 @@ const Header = ({ scrollY }: HeaderProps) => {
                 key={link.label}
                 onClick={() => scrollToSection(link.href)}
                 className={`text-sm font-medium transition-colors ${
-                  isScrolled ? 'text-charcoal/70 hover:text-wellness-red' : 'text-white/80 hover:text-white'
+                  isScrolled || isAtTop ? 'text-charcoal/70 hover:text-wellness-red' : 'text-white/80 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -83,8 +84,8 @@ const Header = ({ scrollY }: HeaderProps) => {
             <button
               onClick={() => scrollToSection('#book')}
               className={`px-6 py-3 font-medium text-sm rounded-full transition-all hover:shadow-lg hover:-translate-y-0.5 ${
-                isScrolled 
-                  ? 'bg-wellness-red text-white hover:bg-wellness-red-hover' 
+                isScrolled || isAtTop
+                  ? 'bg-wellness-red text-white hover:bg-wellness-red-hover'
                   : 'bg-white text-wellness-red hover:bg-white/90'
               }`}
             >
@@ -94,7 +95,7 @@ const Header = ({ scrollY }: HeaderProps) => {
 
           {/* Mobile Menu Button */}
           <button
-            className={`md:hidden p-2 transition-colors ${isScrolled ? 'text-charcoal' : 'text-white'}`}
+            className={`md:hidden p-2 transition-colors ${isScrolled || isAtTop ? 'text-charcoal' : 'text-white'}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >

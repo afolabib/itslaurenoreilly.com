@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionContent } from '@/contexts/SiteContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
+  const cms = useSectionContent('Hero');
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -146,13 +148,12 @@ const Hero = () => {
               ref={headlineRef}
               className="font-serif text-5xl sm:text-6xl lg:text-7xl text-charcoal leading-[1.05] mb-6"
             >
-              Pharmacist. Speaker. <span className="italic text-wellness-red">Trusted Voice</span> in Health &
-              Wellness.
+              {cms.heading ?? <>Pharmacist. Speaker. <span className="italic text-wellness-red">Trusted Voice</span> in Health & Wellness.</>}
             </h1>
 
             {/* Subheadline */}
             <p ref={subheadRef} className="text-lg text-muted-charcoal leading-relaxed mb-8 max-w-lg">
-              Helping brands, audiences, and organisations navigate health with clarity, credibility, and warmth.
+              {cms.body ?? 'Bringing clinical insight to the conversations shaping how we live, eat, and feel well.'}
             </p>
 
             {/* CTAs */}
@@ -161,7 +162,7 @@ const Hero = () => {
                 onClick={() => scrollToSection('#book')}
                 className="group inline-flex items-center justify-center px-8 py-4 bg-wellness-red text-white font-medium text-sm tracking-wide rounded-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-105"
               >
-                Book Lauren
+                {cms.cta ?? 'Book Lauren'}
                 <ArrowRight size={16} className="ml-2 transition-transform group-hover:translate-x-1" />
               </button>
               <button
@@ -169,7 +170,7 @@ const Hero = () => {
                 className="group inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-charcoal/20 text-charcoal font-medium text-sm tracking-wide rounded-full transition-all duration-300 hover:border-wellness-red hover:text-wellness-red hover:-translate-y-1"
               >
                 <Play size={16} className="mr-2" />
-                View Work
+                {cms.ctaSecondary ?? 'View Work'}
               </button>
             </div>
 
@@ -205,7 +206,7 @@ const Hero = () => {
               {/* Main image */}
               <div className="relative rounded-[2rem] overflow-hidden shadow-premium border-4 border-wellness-red/10">
                 <img
-                  src="/lauren-hero.jpg"
+                  src={cms.image ?? '/lauren-hero-v3.jpg'}
                   alt="Lauren O'Reilly"
                   className="w-full h-auto object-cover aspect-[3/4]"
                 />

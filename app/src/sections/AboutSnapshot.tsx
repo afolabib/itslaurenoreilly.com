@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useSectionContent } from '@/contexts/SiteContent';
 import { GraduationCap, Mic2, Award, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const AboutSnapshot = () => {
+  const cms = useSectionContent('About');
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -20,7 +22,7 @@ const AboutSnapshot = () => {
     },
     {
       icon: Mic2,
-      title: 'Media Personality',
+      title: 'Experienced Media Contributor',
       description: 'Regular RTÉ contributor',
     },
     {
@@ -124,20 +126,19 @@ const AboutSnapshot = () => {
                 About Lauren
               </span>
               <h2 className="section-title mb-6">
-                Clarity in a <span className="text-wellness-red">complex</span> world.
+                {cms.heading ?? <>Clarity in a <span className="text-wellness-red">complex</span> world.</>}
               </h2>
             </div>
 
             <div className="space-y-4 mb-8">
               <p className="reveal-item text-lg text-muted-charcoal leading-relaxed">
-                I'm a qualified pharmacist turned media personality, on a mission to make health and wellness{' '}
-                <span className="text-wellness-red font-medium">accessible</span>, evidence-based, and genuinely
-                helpful.
+                {cms.body ?? <>I'm a pharmacist. I spend my days translating what the science actually says — on TV, on social media, and on stage.</>}
               </p>
-              <p className="reveal-item text-muted-charcoal leading-relaxed">
-                From RTÉ appearances to keynote speeches, I help audiences cut through the noise and find clarity in
-                health. My approach? Warm, credible, and always grounded in science.
-              </p>
+              {!cms.body && (
+                <p className="reveal-item text-muted-charcoal leading-relaxed">
+                  Health and wellness should be clear, backed by evidence, honest, and useful. Most of the time, it isn't. That's the gap I work in.
+                </p>
+              )}
             </div>
 
             {/* Credentials */}
@@ -178,8 +179,8 @@ const AboutSnapshot = () => {
               />
               <img
                 ref={imgInnerRef}
-                src="/media-tv.jpg"
-                alt="Lauren on TV"
+                src={cms.image ?? '/lauren-podcast-new.jpg'}
+                alt="Lauren O'Reilly"
                 className="w-full h-auto object-cover aspect-[4/3]"
               />
             </div>

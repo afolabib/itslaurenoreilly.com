@@ -102,10 +102,10 @@ const Footer = () => {
               className="flex items-center gap-3 mb-6 group"
             >
               <div className="w-12 h-12 rounded-full bg-wellness-red flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                <span className="text-white font-serif text-xl font-semibold">L&L</span>
+                <span className="text-white font-serif text-xl font-semibold">LO</span>
               </div>
               <div>
-                <p className="font-serif text-xl font-semibold text-charcoal">Lauren & Lally</p>
+                <p className="font-serif text-xl font-semibold text-charcoal">Lauren O'Reilly</p>
               </div>
             </a>
             <p className="text-muted-charcoal leading-relaxed mb-6 max-w-sm">
@@ -173,11 +173,11 @@ const Footer = () => {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:hello@laurenandlally.com"
+                  href="mailto:hello@itslaurenoreilly.com"
                   className="flex items-center gap-2 text-muted-charcoal hover:text-wellness-red transition-all duration-300 hover:translate-x-1"
                 >
                   <Mail size={18} />
-                  <span className="text-sm">hello@laurenandlally.com</span>
+                  <span className="text-sm">hello@itslaurenoreilly.com</span>
                 </a>
               </li>
               <li>
@@ -211,7 +211,30 @@ const Footer = () => {
       <div className="border-t border-charcoal/10">
         <div className="section-container py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-charcoal">{currentYear} Lauren & Lally. All rights reserved.</p>
+            <p className="text-sm text-muted-charcoal">{currentYear} Lauren O'Reilly. All rights reserved.</p>
+            <a
+              href="https://freemi.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 opacity-85 hover:opacity-100 transition-opacity duration-200"
+            >
+              <span
+                className="inline-flex items-center justify-center flex-shrink-0"
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 9,
+                  background: 'linear-gradient(135deg, #C1122F, #A10E27)',
+                  boxShadow: '0 3px 10px rgba(193,18,47,0.3)',
+                }}
+              >
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: 'rgba(255,255,255,0.92)', display: 'block' }} />
+              </span>
+              <span style={{ lineHeight: 1.2 }}>
+                <span className="block text-muted-charcoal/60" style={{ fontSize: '0.7rem', letterSpacing: '0.03em' }}>Powered by</span>
+                <span className="block font-bold text-wellness-red" style={{ fontSize: '0.92rem', letterSpacing: '-0.01em' }}>Freemi.ai</span>
+              </span>
+            </a>
           </div>
         </div>
       </div>

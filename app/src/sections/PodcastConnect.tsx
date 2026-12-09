@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { Headphones, ExternalLink } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionContent } from '@/contexts/SiteContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PodcastConnect = () => {
+  const cms = useSectionContent('Podcast');
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -147,40 +149,31 @@ const PodcastConnect = () => {
               </div>
 
               <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-tight mb-6">
-                My podcast. My <span className="text-wellness-red">platform</span>.
+                {cms.heading ?? 'The Wellness Script Podcast.'}
               </h2>
 
               <p className="text-lg text-muted-charcoal leading-relaxed mb-8">
-                The Wellness Script is where I dive deep into health topics with experts, share evidence-based
-                insights, and build a community of wellness-curious listeners.
+                {cms.body ?? 'The Wellness Script is where I dive deep into health topics with experts, share evidence-based insights, and build a community of wellness-curious listeners.'}
               </p>
             </div>
 
             {/* Stats */}
-            <div ref={statsRef} className="flex gap-8 mb-8 reveal-item">
+            <div ref={statsRef} className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8 reveal-item">
               <div>
-                <p className="font-serif text-4xl font-semibold text-wellness-red">
-                  <span className="stat-number" data-value="10" data-suffix="K+">
-                    0
-                  </span>
-                </p>
-                <p className="text-sm text-muted-charcoal">Listeners</p>
+                <p className="font-serif text-4xl font-semibold text-wellness-red leading-none">17+</p>
+                <p className="text-sm text-muted-charcoal mt-2">Episodes</p>
               </div>
               <div>
-                <p className="font-serif text-4xl font-semibold text-wellness-red">
-                  <span className="stat-number" data-value="50" data-suffix="+">
-                    0
-                  </span>
-                </p>
-                <p className="text-sm text-muted-charcoal">Episodes</p>
+                <p className="font-serif text-4xl font-semibold text-wellness-red leading-none">10K+</p>
+                <p className="text-sm text-muted-charcoal mt-2">Downloads (2026 YTD)</p>
               </div>
               <div>
-                <p className="font-serif text-4xl font-semibold text-wellness-red">
-                  <span className="stat-number" data-value="3" data-suffix="">
-                    0
-                  </span>
-                </p>
-                <p className="text-sm text-muted-charcoal">Platforms</p>
+                <p className="font-serif text-4xl font-semibold text-wellness-red leading-none">Jan 2026</p>
+                <p className="text-sm text-muted-charcoal mt-2">Launched</p>
+              </div>
+              <div>
+                <p className="font-serif text-4xl font-semibold text-wellness-red leading-none">2M+</p>
+                <p className="text-sm text-muted-charcoal mt-2">Social Impressions</p>
               </div>
             </div>
 
@@ -203,7 +196,7 @@ const PodcastConnect = () => {
               rel="noopener noreferrer"
               className="reveal-item group inline-flex items-center justify-center px-8 py-4 bg-wellness-red text-white font-medium text-sm tracking-wide rounded-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-105"
             >
-              Visit Podcast Site
+              {cms.cta ?? 'Visit Podcast Site'}
               <ExternalLink size={16} className="ml-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
@@ -213,7 +206,7 @@ const PodcastConnect = () => {
             <div className="absolute -inset-4 bg-wellness-red/10 rounded-[2.5rem] blur-2xl" />
             <div className="relative rounded-[2rem] overflow-hidden shadow-premium border-4 border-wellness-red/10">
               <img
-                src="/lauren-hero.jpg"
+                src="/lauren-podcast-new.jpg"
                 alt="Lauren O'Reilly Podcast Host"
                 className="w-full h-auto object-cover aspect-[4/3]"
               />

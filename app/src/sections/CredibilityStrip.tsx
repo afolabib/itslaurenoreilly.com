@@ -11,11 +11,10 @@ const CredibilityStrip = () => {
 
   const logos = [
     { name: 'RTÉ', abbr: 'RTÉ' },
-    { name: 'The Wellness Script', abbr: 'WS' },
-    { name: 'Spotify', abbr: 'SP' },
-    { name: 'Apple Podcasts', abbr: 'AP' },
-    { name: 'YouTube', abbr: 'YT' },
-    { name: 'Instagram', abbr: 'IG' },
+    { name: 'The Irish Independent', abbr: 'II' },
+    { name: 'The Wellness Script Podcast', abbr: 'WS' },
+    { name: 'The Irish Times', abbr: 'IT' },
+    { name: 'Irish Pharmacy News', abbr: 'IPN' },
   ];
 
   useEffect(() => {

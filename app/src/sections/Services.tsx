@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { Mic, Tv, Handshake, MessageSquare, BookOpen, ArrowRight } from 'lucide-react';
+import { Mic, Tv, Handshake, MessageSquare, BookOpen, Headphones, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionContent } from '@/contexts/SiteContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
+  const cms = useSectionContent('Services');
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -41,6 +43,13 @@ const Services = () => {
       description: 'Guides, courses, and resources for audiences seeking credible health information.',
       cta: 'Coming Soon',
       comingSoon: true,
+    },
+    {
+      icon: Headphones,
+      title: 'Podcast Partnership',
+      description: 'Sponsorships and collaborations with The Wellness Script Podcast — reaching engaged health-curious listeners.',
+      cta: 'Visit Podcast Site',
+      href: 'https://wellnessscriptpod.com',
     },
   ];
 
@@ -102,10 +111,10 @@ const Services = () => {
             Services
           </span>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-tight mb-4">
-            Ways to work <span className="text-wellness-red">together</span>.
+            {cms.heading ?? <>Ways to work <span className="text-wellness-red">together</span>.</>}
           </h2>
           <p className="text-muted-charcoal">
-            From keynote stages to brand collaborations, here's how we can partner.
+            {cms.body ?? "From keynote stages to brand collaborations, here's how we can partner."}
           </p>
         </div>
 
@@ -124,16 +133,28 @@ const Services = () => {
 
               <p className="text-muted-charcoal leading-relaxed mb-6">{service.description}</p>
 
-              <button
-                className={`inline-flex items-center gap-2 text-sm font-medium transition-all duration-300 ${
-                  service.comingSoon
-                    ? 'text-soft-grey cursor-not-allowed'
-                    : 'text-wellness-red hover:text-wellness-red-hover hover:gap-3'
-                }`}
-              >
-                {service.cta}
-                {!service.comingSoon && <ArrowRight size={14} />}
-              </button>
+              {service.href ? (
+                <a
+                  href={service.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium transition-all duration-300 text-wellness-red hover:text-wellness-red-hover hover:gap-3"
+                >
+                  {service.cta}
+                  <ArrowRight size={14} />
+                </a>
+              ) : (
+                <button
+                  className={`inline-flex items-center gap-2 text-sm font-medium transition-all duration-300 ${
+                    service.comingSoon
+                      ? 'text-soft-grey cursor-not-allowed'
+                      : 'text-wellness-red hover:text-wellness-red-hover hover:gap-3'
+                  }`}
+                >
+                  {service.cta}
+                  {!service.comingSoon && <ArrowRight size={14} />}
+                </button>
+              )}
             </div>
           ))}
         </div>

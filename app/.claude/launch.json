@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lauren-site",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd '/Users/donpablo/untitled folder/itslaurenoreilly.com/app' && /opt/homebrew/Cellar/node/25.6.1_1/bin/npx vite --port 5180"],
+      "port": 5180
+    }
+  ]
+}

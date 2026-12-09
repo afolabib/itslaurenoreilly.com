@@ -2,10 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import { Send, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionContent } from '@/contexts/SiteContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Booking = () => {
+  const cms = useSectionContent('Booking');
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -141,10 +143,10 @@ const Booking = () => {
                 Book Lauren
               </span>
               <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-tight mb-6">
-                Let's work <span className="text-wellness-red">together</span>.
+                {cms.heading ?? "Let's work together."}
               </h2>
               <p className="text-lg text-muted-charcoal leading-relaxed mb-8">
-                Tell me about your project, event, or collaboration idea. I'll get back to you within 48 hours.
+                {cms.body ?? "Tell me about your project, event, or collaboration idea. I'll get back to you within 48 hours."}
               </p>
             </div>
 
@@ -153,7 +155,7 @@ const Booking = () => {
               <h3 className="font-serif text-xl font-semibold text-charcoal mb-4">What to expect</h3>
               {[
                 'Initial response within 48 hours',
-                'Discovery call to discuss details',
+                'Discovery call if needed / preferred',
                 'Custom proposal tailored to your needs',
                 'Seamless collaboration from start to finish',
               ].map((item, index) => (
@@ -261,7 +263,7 @@ const Booking = () => {
                     ) : (
                       <>
                         <Send size={18} className="mr-2" />
-                        Send Enquiry
+                        {cms.cta ?? 'Send Enquiry'}
                       </>
                     )}
                   </button>

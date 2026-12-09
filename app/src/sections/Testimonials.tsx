@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionContent } from '@/contexts/SiteContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Testimonials = () => {
+  const cms = useSectionContent('Testimonials');
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -110,7 +112,7 @@ const Testimonials = () => {
             Testimonials
           </span>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-charcoal leading-tight mb-4">
-            What people <span className="text-wellness-red">say</span>.
+            {cms.heading ?? 'What people say.'}
           </h2>
         </div>
 
